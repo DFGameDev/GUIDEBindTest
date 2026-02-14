@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="GUIDEMappingContext" format=3 uid="uid://dxski07w4hs4h"]
+
+[ext_resource type="Script" path="res://addons/guide/guide_action_mapping.gd" id="1_gddx8"]
+[ext_resource type="Resource" uid="uid://nsdj4xlh2iao" path="res://gp_jump.tres" id="2_gon8a"]
+[ext_resource type="Script" path="res://addons/guide/guide_input_mapping.gd" id="3_1tia6"]
+[ext_resource type="Script" uid="uid://cw71o87tvdx3q" path="res://addons/guide/inputs/guide_input_key.gd" id="4_p6ycd"]
+[ext_resource type="Script" uid="uid://bl8rjl4oaldje" path="res://addons/guide/modifiers/guide_modifier.gd" id="5_avy7o"]
+[ext_resource type="Script" uid="uid://x74mnwgr08a7" path="res://addons/guide/triggers/guide_trigger.gd" id="6_r5wel"]
+[ext_resource type="Resource" uid="uid://b3wn1hfgxnm57" path="res://switch_to_ui.tres" id="7_hs6hb"]
+[ext_resource type="Script" path="res://addons/guide/guide_mapping_context.gd" id="8_fvq0p"]
+
+[sub_resource type="Resource" id="Resource_3ijdo"]
+script = ExtResource("4_p6ycd")
+key = 32
+
+[sub_resource type="Resource" id="Resource_tgya7"]
+script = ExtResource("3_1tia6")
+input = SubResource("Resource_3ijdo")
+
+[sub_resource type="Resource" id="Resource_3g06d"]
+script = ExtResource("1_gddx8")
+action = ExtResource("2_gon8a")
+input_mappings = Array[ExtResource("3_1tia6")]([SubResource("Resource_tgya7")])
+
+[sub_resource type="Resource" id="Resource_u871g"]
+script = ExtResource("4_p6ycd")
+key = 4194305
+
+[sub_resource type="Resource" id="Resource_40d3c"]
+script = ExtResource("3_1tia6")
+input = SubResource("Resource_u871g")
+
+[sub_resource type="Resource" id="Resource_31hkb"]
+script = ExtResource("1_gddx8")
+action = ExtResource("7_hs6hb")
+input_mappings = Array[ExtResource("3_1tia6")]([SubResource("Resource_40d3c")])
+
+[resource]
+script = ExtResource("8_fvq0p")
+mappings = Array[ExtResource("1_gddx8")]([SubResource("Resource_3g06d"), SubResource("Resource_31hkb")])

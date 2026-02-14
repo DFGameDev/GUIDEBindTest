@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="GUIDEAction" format=3 uid="uid://nsdj4xlh2iao"]
+
+[ext_resource type="Script" path="res://addons/guide/guide_action.gd" id="1_pe7jv"]
+
+[resource]
+script = ExtResource("1_pe7jv")

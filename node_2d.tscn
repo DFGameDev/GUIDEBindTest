@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://hdkyyvmc6qlt"]
+
+[ext_resource type="Script" uid="uid://chppsmknyqr4y" path="res://input_manager.gd" id="1_kdubu"]
+[ext_resource type="Script" uid="uid://brnquxbyh06j" path="res://character_body_2d.gd" id="1_wtcfe"]
+[ext_resource type="Resource" uid="uid://dxski07w4hs4h" path="res://gameplay_layer.tres" id="2_d21ai"]
+[ext_resource type="Resource" uid="uid://dsytsvde53ipe" path="res://ui_layer.tres" id="3_rj586"]
+[ext_resource type="Resource" uid="uid://b3wn1hfgxnm57" path="res://switch_to_ui.tres" id="4_4d7sh"]
+[ext_resource type="Resource" uid="uid://ba8hfni13rlj6" path="res://switch_to_gp.tres" id="5_ir8iy"]
+[ext_resource type="Resource" uid="uid://nsdj4xlh2iao" path="res://gp_jump.tres" id="7_d21ai"]
+[ext_resource type="Script" uid="uid://dnkvyd2jofxbf" path="res://ui_layer.gd" id="8_rj586"]
+[ext_resource type="Resource" uid="uid://sjhwbpxjxoau" path="res://ui_accept.tres" id="9_4d7sh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0e48y"]
+size = Vector2(40, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_epypp"]
+size = Vector2(956, 38.5)
+
+[node name="Node2D" type="Node2D" unique_id=1995827482]
+process_mode = 3
+
+[node name="InputManager" type="Node" parent="." unique_id=219804706]
+unique_name_in_owner = true
+process_mode = 3
+script = ExtResource("1_kdubu")
+gameplay_layer = ExtResource("2_d21ai")
+ui_layer = ExtResource("3_rj586")
+switch_to_ui = ExtResource("4_4d7sh")
+switch_to_gameplay = ExtResource("5_ir8iy")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=534973509]
+process_mode = 1
+position = Vector2(470, 518)
+script = ExtResource("1_wtcfe")
+jump = ExtResource("7_d21ai")
+
+[node name="ColorRect" type="ColorRect" parent="Player" unique_id=92312342]
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1179985743]
+position = Vector2(20, 20)
+shape = SubResource("RectangleShape2D_0e48y")
+
+[node name="World" type="StaticBody2D" parent="." unique_id=137857345]
+process_mode = 1
+position = Vector2(371, 482)
+
+[node name="ColorRect" type="ColorRect" parent="World" unique_id=1188479584]
+offset_left = -272.0
+offset_top = 84.0
+offset_right = 683.0
+offset_bottom = 124.0
+color = Color(0.5251013, 0.5251013, 0.5251013, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World" unique_id=2018274600]
+position = Vector2(205, 103.75)
+shape = SubResource("RectangleShape2D_epypp")
+
+[node name="UiLayer" type="CanvasLayer" parent="." unique_id=1207712476]
+process_mode = 3
+visible = false
+script = ExtResource("8_rj586")
+ui_context = ExtResource("3_rj586")
+accept = ExtResource("9_4d7sh")
+switch_to_gameplay = ExtResource("5_ir8iy")
+
+[node name="PanelContainer" type="PanelContainer" parent="UiLayer" unique_id=1608749750]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -35.0
+offset_top = -15.5
+offset_right = 35.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 1
+
+[node name="ResumeButton" type="Button" parent="UiLayer/PanelContainer" unique_id=1035607149]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+text = "Resume"
+
+[node name="Label" type="Label" parent="." unique_id=1509054412]
+offset_left = 580.0
+offset_top = 359.0
+offset_right = 1130.0
+offset_bottom = 460.0
+text = "Press ESC to to open 'pause menu'
+Press SPACE to use 'accept' GUIDEAction on resume button
+Player body will immedately jump as it recieves the 'jump' GUIDEAction
+            'just_triggered' signal bound to the same input when the
+            mapping context changes"
